@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0c0512;
+  --color-ice: #F8F9FA;
+  --color-paper: #F4F0E8;
+  --color-gold: #C5A059;
+  --color-gold-light: #D4B475;
+  --color-gold-deep: #8C6F35;
+  --color-indigo-glow: #6b1d8f;
+  --color-indigo-deep: #1e092b;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .glass-dark {
+    @apply bg-obsidian/40 backdrop-blur-xl border border-gold/20;
+  }
+  .glow-text {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+  .glow-text-gold {
+    text-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+  }
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.15);
+  }
+  .glow-button {
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+    transition: all 0.3s ease;
+  }
+  .glow-button:hover {
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.7);
+    transform: translateY(-2px);
+  }
+  .metallic-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .metallic-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(30deg) translate(-100%, -100%);
+    transition: all 0.8s ease;
+  }
+  .metallic-shine:hover::after {
+    transform: rotate(30deg) translate(100%, 100%);
+  }
+  .breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  .paper-bg {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(at 20% 10%, rgba(197, 160, 89, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 90%, rgba(107, 29, 143, 0.06) 0px, transparent 50%);
+  }
+  /* Otimização: pula renderização de seções fora da viewport */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 800px;
+  }
+}
+
+body {
+  @apply font-sans bg-obsidian text-ice antialiased overflow-x-hidden;
+}
+
+::selection {
+  @apply bg-gold/30 text-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
