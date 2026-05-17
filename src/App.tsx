@@ -146,11 +146,13 @@ const MysticLines = () => (
       stroke="url(#mysticGrad)"
       strokeWidth="1"
       fill="none"
-      animate={{ d: [
-        "M0,300 Q250,200 500,300 T1000,300",
-        "M0,300 Q250,400 500,300 T1000,300",
-        "M0,300 Q250,200 500,300 T1000,300"
-      ]}}
+      animate={{
+        d: [
+          "M0,300 Q250,200 500,300 T1000,300",
+          "M0,300 Q250,400 500,300 T1000,300",
+          "M0,300 Q250,200 500,300 T1000,300"
+        ]
+      }}
       transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
     />
   </svg>
@@ -308,11 +310,13 @@ const RitualDivider = ({ darkToLight = false }: { darkToLight?: boolean }) => (
         fill="none"
         opacity="0.45"
         filter="url(#ritualGlow)"
-        animate={{ d: [
-          "M0,100 Q250,30 500,100 T1000,100",
-          "M0,100 Q250,170 500,100 T1000,100",
-          "M0,100 Q250,30 500,100 T1000,100"
-        ]}}
+        animate={{
+          d: [
+            "M0,100 Q250,30 500,100 T1000,100",
+            "M0,100 Q250,170 500,100 T1000,100",
+            "M0,100 Q250,30 500,100 T1000,100"
+          ]
+        }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -322,11 +326,13 @@ const RitualDivider = ({ darkToLight = false }: { darkToLight?: boolean }) => (
         stroke="url(#ritualGrad)"
         strokeWidth="2.5"
         fill="none"
-        animate={{ d: [
-          "M0,100 Q250,30 500,100 T1000,100",
-          "M0,100 Q250,170 500,100 T1000,100",
-          "M0,100 Q250,30 500,100 T1000,100"
-        ]}}
+        animate={{
+          d: [
+            "M0,100 Q250,30 500,100 T1000,100",
+            "M0,100 Q250,170 500,100 T1000,100",
+            "M0,100 Q250,30 500,100 T1000,100"
+          ]
+        }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -337,11 +343,13 @@ const RitualDivider = ({ darkToLight = false }: { darkToLight?: boolean }) => (
         strokeWidth="1"
         fill="none"
         opacity="0.5"
-        animate={{ d: [
-          "M0,100 Q250,170 500,100 T1000,100",
-          "M0,100 Q250,30 500,100 T1000,100",
-          "M0,100 Q250,170 500,100 T1000,100"
-        ]}}
+        animate={{
+          d: [
+            "M0,100 Q250,170 500,100 T1000,100",
+            "M0,100 Q250,30 500,100 T1000,100",
+            "M0,100 Q250,170 500,100 T1000,100"
+          ]
+        }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -362,11 +370,10 @@ const RitualDivider = ({ darkToLight = false }: { darkToLight?: boolean }) => (
    ============================================================ */
 
 const ScreenshotSlot = ({ label, dark = true }: { label: string; dark?: boolean }) => (
-  <div className={`aspect-[16/10] rounded-xl border mb-6 flex items-center justify-center text-[10px] uppercase tracking-[0.25em] relative overflow-hidden transition-colors ${
-    dark
+  <div className={`aspect-[16/10] rounded-xl border mb-6 flex items-center justify-center text-[10px] uppercase tracking-[0.25em] relative overflow-hidden transition-colors ${dark
       ? 'bg-gradient-to-br from-obsidian via-indigo-deep/40 to-obsidian border-gold/20 text-gold/40 group-hover:border-gold/40'
       : 'bg-gradient-to-br from-paper via-white to-paper border-gold/20 text-gold-deep/50'
-  }`}>
+    }`}>
     <div className={`absolute inset-0 ${dark ? 'bg-[radial-gradient(circle_at_center,_rgba(107,29,143,0.18)_0%,_transparent_70%)]' : ''}`} />
     <div className="absolute inset-0 flex items-center justify-center">
       <Hexagon className={`w-24 h-24 ${dark ? 'text-gold/10' : 'text-gold-deep/15'}`} />
@@ -384,7 +391,7 @@ const VideoSlot = ({ src, label }: { src: string; label: string }) => {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (inView) v.play().catch(() => {});
+    if (inView) v.play().catch(() => { });
     else v.pause();
   }, [inView]);
 
@@ -577,11 +584,13 @@ const HeroFrame = () => (
         strokeWidth="0.6"
         fill="none"
         opacity="0.5"
-        animate={{ d: [
-          "M-50,150 Q300,300 600,180 T1050,160",
-          "M-50,180 Q300,80 600,260 T1050,140",
-          "M-50,150 Q300,300 600,180 T1050,160"
-        ]}}
+        animate={{
+          d: [
+            "M-50,150 Q300,300 600,180 T1050,160",
+            "M-50,180 Q300,80 600,260 T1050,140",
+            "M-50,150 Q300,300 600,180 T1050,160"
+          ]
+        }}
         transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -592,11 +601,13 @@ const HeroFrame = () => (
         strokeWidth="0.45"
         fill="none"
         opacity="0.45"
-        animate={{ d: [
-          "M-50,360 Q400,260 700,400 T1050,340",
-          "M-50,340 Q400,460 700,300 T1050,380",
-          "M-50,360 Q400,260 700,400 T1050,340"
-        ]}}
+        animate={{
+          d: [
+            "M-50,360 Q400,260 700,400 T1050,340",
+            "M-50,340 Q400,460 700,300 T1050,380",
+            "M-50,360 Q400,260 700,400 T1050,340"
+          ]
+        }}
         transition={{ duration: 32, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -607,11 +618,13 @@ const HeroFrame = () => (
         strokeWidth="0.35"
         fill="none"
         opacity="0.3"
-        animate={{ d: [
-          "M-50,500 Q500,580 1050,480",
-          "M-50,520 Q500,420 1050,510",
-          "M-50,500 Q500,580 1050,480"
-        ]}}
+        animate={{
+          d: [
+            "M-50,500 Q500,580 1050,480",
+            "M-50,520 Q500,420 1050,510",
+            "M-50,500 Q500,580 1050,480"
+          ]
+        }}
         transition={{ duration: 38, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -622,11 +635,13 @@ const HeroFrame = () => (
         strokeWidth="0.5"
         fill="none"
         opacity="0.4"
-        animate={{ d: [
-          "M-50,680 Q300,620 600,720 T1050,650",
-          "M-50,700 Q300,800 600,600 T1050,680",
-          "M-50,680 Q300,620 600,720 T1050,650"
-        ]}}
+        animate={{
+          d: [
+            "M-50,680 Q300,620 600,720 T1050,650",
+            "M-50,700 Q300,800 600,600 T1050,680",
+            "M-50,680 Q300,620 600,720 T1050,650"
+          ]
+        }}
         transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
       />
 
@@ -637,11 +652,13 @@ const HeroFrame = () => (
         strokeWidth="0.5"
         fill="none"
         opacity="0.45"
-        animate={{ d: [
-          "M-50,860 Q400,780 700,900 T1050,840",
-          "M-50,830 Q400,940 700,760 T1050,870",
-          "M-50,860 Q400,780 700,900 T1050,840"
-        ]}}
+        animate={{
+          d: [
+            "M-50,860 Q400,780 700,900 T1050,840",
+            "M-50,830 Q400,940 700,760 T1050,870",
+            "M-50,860 Q400,780 700,900 T1050,840"
+          ]
+        }}
         transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
       />
     </svg>
@@ -811,7 +828,7 @@ const SectionPillars = () => {
       bullets: ["Sua Carta de Nascimento", "As cartas do seu ciclo anual"],
       span: "lg:col-span-2",
       printLabel: "Tela de Cartas",
-      videoSrc: "/videos/cartas-do-amor.mp4",
+      videoSrc: "/videos/cartas-do-amor2.mp4",
     },
     {
       icon: <Users className="w-6 h-6 text-gold" />,
@@ -1081,9 +1098,8 @@ const SectionDemo = () => {
                   className="w-3 h-3 rounded-full border-2 border-gold-deep shrink-0"
                 />
                 <div>
-                  <span className={`text-[10px] uppercase tracking-[0.25em] font-semibold transition-colors block ${
-                    i === visibleStep ? 'text-gold-deep' : 'text-[#0c0512]/40'
-                  }`}>
+                  <span className={`text-[10px] uppercase tracking-[0.25em] font-semibold transition-colors block ${i === visibleStep ? 'text-gold-deep' : 'text-[#0c0512]/40'
+                    }`}>
                     {s.code} {s.label}
                   </span>
                   <span className="text-[9px] text-[#0c0512]/40 italic">{s.sub}</span>
@@ -1392,18 +1408,16 @@ const ProWorkspaceMock = ({ phase }: { phase: 0 | 1 | 2 | 3 }) => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.45, duration: 0.4 }}
-                    className={`px-3 py-2.5 rounded-lg border transition-all ${
-                      isSelected
+                    className={`px-3 py-2.5 rounded-lg border transition-all ${isSelected
                         ? 'bg-gold/15 border-gold/50 shadow-[0_0_20px_rgba(197,160,89,0.2)]'
                         : isLinked
-                        ? 'bg-indigo-glow/10 border-indigo-glow/40'
-                        : 'bg-white/[0.02] border-transparent'
-                    }`}
+                          ? 'bg-indigo-glow/10 border-indigo-glow/40'
+                          : 'bg-white/[0.02] border-transparent'
+                      }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center font-serif text-xs shrink-0 ${
-                        isSelected ? 'bg-gold/30 text-gold' : isLinked ? 'bg-indigo-glow/30 text-ice' : 'bg-white/10 text-ice/60'
-                      }`}>
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center font-serif text-xs shrink-0 ${isSelected ? 'bg-gold/30 text-gold' : isLinked ? 'bg-indigo-glow/30 text-ice' : 'bg-white/10 text-ice/60'
+                        }`}>
                         {c.initial}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -1808,11 +1822,10 @@ const SectionPricing = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               whileHover={{ y: -8 }}
-              className={`relative flex flex-col p-8 rounded-[2rem] transition-all duration-300 ${
-                plan.recommended
+              className={`relative flex flex-col p-8 rounded-[2rem] transition-all duration-300 ${plan.recommended
                   ? "bg-gradient-to-b from-[#1a1a2e] to-obsidian border-2 border-gold glow-gold shadow-2xl lg:scale-[1.03] z-10 breathe"
                   : "glass-dark hover:bg-obsidian/80 border border-white/10"
-              }`}
+                }`}
             >
               {plan.recommended && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-obsidian px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.25em] shadow-lg">
@@ -1849,9 +1862,8 @@ const SectionPricing = () => {
               </ul>
 
               <div className="mt-auto">
-                <div className={`p-4 rounded-xl mb-6 text-sm italic font-serif flex gap-3 ${
-                  plan.recommended ? 'bg-gold/10 text-gold border border-gold/20' : 'bg-white/5 text-ice/60'
-                }`}>
+                <div className={`p-4 rounded-xl mb-6 text-sm italic font-serif flex gap-3 ${plan.recommended ? 'bg-gold/10 text-gold border border-gold/20' : 'bg-white/5 text-ice/60'
+                  }`}>
                   <Sparkles className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>{plan.highlight}</span>
                 </div>
@@ -1860,11 +1872,10 @@ const SectionPricing = () => {
                   href={isAnnual ? plan.linkAnnual : plan.linkMonthly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${
-                    plan.recommended
+                  className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${plan.recommended
                       ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
                       : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
-                  }`}
+                    }`}
                 >
                   Selecionar plano
                   <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
