@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BodygraphAnimation } from './BodygraphAnimation';
 import { motion, useScroll, useInView, AnimatePresence } from 'motion/react';
 import {
   Compass, Sparkles, CheckCircle2, Hexagon, Fingerprint,
@@ -767,10 +768,6 @@ const SectionPain = () => (
           </p>
         </div>
 
-        <div className="mt-10 inline-flex items-center gap-3 text-gold-deep text-sm italic">
-          <span className="w-8 h-[1px] bg-gold-deep/40" />
-          No vídeo ao lado, em menos de um minuto, você vê o que está dentro.
-        </div>
       </motion.div>
 
       <motion.div
@@ -782,26 +779,9 @@ const SectionPain = () => (
       >
         <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,_rgba(107,29,143,0.18)_0%,_transparent_70%)] blur-2xl pointer-events-none" />
 
-        <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-obsidian via-indigo-deep to-obsidian border border-gold/30 shadow-2xl group cursor-pointer">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(107,29,143,0.45)_0%,_transparent_70%)]" />
-          <div className="absolute inset-0 opacity-30">
-            <SacredGeometry opacity={0.18} />
-          </div>
-
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }} className="relative">
-              <div className="absolute inset-0 rounded-full bg-gold/20 blur-xl scale-150 animate-pulse" />
-              <div className="relative w-20 h-20 rounded-full bg-gold/15 backdrop-blur-md border border-gold flex items-center justify-center group-hover:bg-gold/30 transition-colors">
-                <Play className="w-7 h-7 text-gold fill-gold ml-1" />
-              </div>
-            </motion.div>
-          </div>
-
-          <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-obsidian/70 backdrop-blur-sm text-ice/60 text-[9px] uppercase tracking-[0.25em] border border-white/10">
-            Em finalização
-          </div>
-          <div className="absolute bottom-4 left-4 text-gold/70 text-[10px] uppercase tracking-[0.3em]">
-            Vídeo · SoulMap em movimento
+        <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-gold/20 shadow-2xl shadow-purple-950/50">
+          <div className="absolute inset-0">
+            <BodygraphAnimation />
           </div>
         </div>
       </motion.div>
@@ -1622,7 +1602,13 @@ const SectionAuthority = () => {
           transition={{ duration: 0.8 }}
           className="order-1 lg:order-2"
         >
-          <span className="text-gold uppercase tracking-[0.3em] text-[10px] mb-4 inline-block">Para quem trabalha com pessoas</span>
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-gold uppercase tracking-[0.3em] text-[10px]">Para quem trabalha com pessoas</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[9px] uppercase tracking-[0.2em] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+              Em breve
+            </span>
+          </div>
           <h2 className="font-serif text-4xl md:text-5xl font-semibold mb-6 leading-tight text-ice">
             Uma ferramenta precisa <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-gold-light to-gold">o suficiente para guiar outros.</span>
           </h2>
@@ -1644,22 +1630,18 @@ const SectionAuthority = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 + 0.3, duration: 0.5 }}
-                className="flex items-start gap-3 text-ice/80"
+                className="flex items-start gap-3 text-ice/50"
               >
-                <CheckCircle2 className="w-4 h-4 text-gold mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-gold/40 mt-0.5 shrink-0" />
                 <span className="text-sm leading-relaxed">{item}</span>
               </motion.li>
             ))}
           </ul>
 
-          <a
-            href="#contato"
-            className="inline-flex items-center gap-3 py-3 px-6 rounded-full border border-gold/40 bg-gold/10 hover:bg-gold/20 hover:border-gold/60 text-gold text-xs font-semibold tracking-[0.2em] uppercase transition-all group"
-          >
+          <div className="inline-flex items-center gap-3 py-3 px-6 rounded-full border border-gold/20 bg-gold/5 text-gold/40 text-xs font-semibold tracking-[0.2em] uppercase cursor-default select-none">
             <Briefcase className="w-4 h-4" />
-            Falar com o suporte profissional
-            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </a>
+            Em breve para profissionais
+          </div>
         </motion.div>
       </div>
     </section>
@@ -1740,8 +1722,8 @@ const SectionPricing = () => {
       name: "O Despertar",
       desc: "O início da sua clareza.",
       priceMonthly: "39,90",
-      priceAnnual: "33,25",
-      billedAnnually: "399,00",
+      priceAnnual: "27,90",
+      billedAnnually: "334,80",
       target: "Pra quem precisa entender a si mesma antes de tentar entender o mundo.",
       features: [
         "Sua Carta de Nascimento + Desenho Humano completos",
@@ -1754,9 +1736,9 @@ const SectionPricing = () => {
     {
       name: "A Sacerdotisa",
       desc: "O domínio das suas relações.",
-      priceMonthly: "89,90",
-      priceAnnual: "74,90",
-      billedAnnually: "899,00",
+      priceMonthly: "79,90",
+      priceAnnual: "67,90",
+      billedAnnually: "814,80",
       target: "Pra quem já se entendeu e precisa navegar o outro.",
       features: [
         "Tudo do Despertar",
@@ -1769,9 +1751,9 @@ const SectionPricing = () => {
     {
       name: "A Imperatriz",
       desc: "A vida alinhada com consciência.",
-      priceMonthly: "99,90",
-      priceAnnual: "83,25",
-      billedAnnually: "999,00",
+      priceMonthly: "89,90",
+      priceAnnual: "77,90",
+      billedAnnually: "934,80",
       target: "Pra quem quer fluidez, velocidade e profundidade no dia a dia.",
       features: [
         "Tudo da Sacerdotisa",
