@@ -440,14 +440,15 @@ const StickyCTA = () => {
     return () => window.removeEventListener('scroll', handler);
   }, []);
   return (
-    <motion.button
+    <motion.a
+      href="#planos"
       animate={{ opacity: show ? 1 : 0, y: show ? 0 : 24 }}
       style={{ pointerEvents: show ? 'auto' : 'none' }}
       transition={{ duration: 0.4 }}
       className="hidden md:flex fixed bottom-8 right-8 z-50 bg-gold text-obsidian px-6 py-3 rounded-full font-semibold uppercase tracking-[0.18em] text-xs items-center gap-2 shadow-2xl glow-button"
     >
       Ver meu mapa <Compass className="w-4 h-4" />
-    </motion.button>
+    </motion.a>
   );
 };
 
@@ -702,14 +703,15 @@ const SectionHero = () => (
         Seu Desenho Humano traduzido sem jargão. Sua Carta de Nascimento e o ciclo que ela abre no ano. Seus vínculos lidos com honestidade. E um Oráculo treinado em você, pronto a qualquer hora.
       </p>
 
-      <motion.button
+      <motion.a
+        href="#planos"
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
         className="relative px-10 py-4 bg-gold text-obsidian rounded-full font-semibold tracking-[0.18em] uppercase text-sm flex items-center gap-3 group overflow-hidden glow-button metallic-shine"
       >
         <span className="relative z-10">Ver meu mapa</span>
         <Compass className="w-4 h-4 relative z-10 transition-transform group-hover:rotate-45" />
-      </motion.button>
+      </motion.a>
 
       <div className="mt-6 text-ice/40 text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <span>7 dias de garantia</span>
@@ -1731,7 +1733,9 @@ const SectionPricing = () => {
         "Foco total no seu campo (sem terceiros)"
       ],
       highlight: "Aqui você para de se confundir consigo mesma.",
-      recommended: false
+      recommended: false,
+      linkMonthly: "https://buy.stripe.com/eVq6oJ1K1gJ50tPan65sA00",
+      linkAnnual: "https://buy.stripe.com/14AdRbagx78vfoJfHq5sA01"
     },
     {
       name: "A Sacerdotisa",
@@ -1746,7 +1750,9 @@ const SectionPricing = () => {
         "Oráculo com 5 acessos por dia"
       ],
       highlight: "Você deixa de se perder nas relações.",
-      recommended: false
+      recommended: false,
+      linkMonthly: "https://buy.stripe.com/4gM3cxdsJ1ObfoJan65sA02",
+      linkAnnual: "https://buy.stripe.com/6oU7sN60hboL7Wh1QA5sA03"
     },
     {
       name: "A Imperatriz",
@@ -1762,7 +1768,9 @@ const SectionPricing = () => {
         "Integração com WhatsApp"
       ],
       highlight: "A clareza passa a te acompanhar.",
-      recommended: true
+      recommended: true,
+      linkMonthly: "https://buy.stripe.com/7sY6oJ3S91ObgsN52M5sA04",
+      linkAnnual: "https://buy.stripe.com/28E6oJbkBfF17Wh2UE5sA05"
     }
   ];
 
@@ -1848,14 +1856,19 @@ const SectionPricing = () => {
                   <span>{plan.highlight}</span>
                 </div>
 
-                <button className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${
-                  plan.recommended
-                    ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
-                    : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
-                }`}>
+                <a
+                  href={isAnnual ? plan.linkAnnual : plan.linkMonthly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${
+                    plan.recommended
+                      ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
+                      : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
+                  }`}
+                >
                   Selecionar plano
                   <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
+                </a>
 
                 <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-ice/40 uppercase tracking-[0.2em]">
                   <ShieldCheck className="w-3 h-3 text-gold/60" />
@@ -1918,7 +1931,7 @@ const SectionGuarantee = () => (
   </section>
 );
 
-const FaqItem = ({ q, a }: { q: string, a: string }) => {
+const FaqItem = ({ q, a }: { q: string; a: string; key?: any }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="border-b border-gold-deep/10 last:border-0">
@@ -1997,14 +2010,15 @@ const SectionFinalCTA = () => (
         Sete dias de garantia. Cancele em um clique. O que muda agora é a confiança com que você decide.
       </p>
 
-      <motion.button
+      <motion.a
+        href="#planos"
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
         className="px-10 py-4 bg-gold text-obsidian rounded-full font-semibold tracking-[0.18em] uppercase text-sm inline-flex items-center gap-3 group glow-button metallic-shine"
       >
         Ver meu mapa
         <Compass className="w-4 h-4 transition-transform group-hover:rotate-45" />
-      </motion.button>
+      </motion.a>
 
       <div className="mt-6 text-ice/40 text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <span>7 dias de garantia</span>
@@ -2031,7 +2045,7 @@ const Footer = () => (
         <h4 className="text-gold uppercase tracking-[0.25em] text-[10px] font-semibold mb-4">Plataforma</h4>
         <ul className="space-y-2 text-ice/60 text-sm">
           <li><a href="#planos" className="hover:text-gold transition-colors">Planos</a></li>
-          <li><a href="#" className="hover:text-gold transition-colors">Entrar</a></li>
+          <li><a href="https://app.soulmap.com.br/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Entrar</a></li>
           <li><a href="#" className="hover:text-gold transition-colors">Garantia</a></li>
         </ul>
       </div>
@@ -2070,9 +2084,14 @@ export default function App() {
         </div>
         <div className="flex items-center gap-3">
           <a href="#planos" className="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-ice/60 hover:text-gold transition-colors">Planos</a>
-          <button className="text-[10px] uppercase tracking-[0.25em] text-gold hover:text-white transition-colors border border-gold/30 hover:border-white/50 px-4 py-2 rounded-full">
+          <a
+            href="https://app.soulmap.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] uppercase tracking-[0.25em] text-gold hover:text-white transition-colors border border-gold/30 hover:border-white/50 px-4 py-2 rounded-full"
+          >
             Entrar
-          </button>
+          </a>
         </div>
       </header>
 

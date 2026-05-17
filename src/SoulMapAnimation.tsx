@@ -74,7 +74,7 @@ const ORBIT_RINGS = [
 
 // ─── Main Composition ─────────────────────────────────────────────────────────
 
-export const SoulMapComp: React.FC = () => {
+export const SoulMapComp = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const W = width;
