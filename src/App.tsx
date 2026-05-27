@@ -1730,16 +1730,182 @@ const SectionSocialProof = () => {
   );
 };
 
+// Modal de confirmação para planos anuais — evita compra por engano e
+// dá opção clara de migrar pro mensal sem fechar a venda.
+const AnnualConfirmModal = ({
+  plan,
+  onClose,
+  onConfirm,
+  onSwitchToMonthly,
+}: {
+  plan: {
+    name: string;
+    billedAnnually: string;
+    priceAnnual: string;
+    priceMonthly: string;
+    savings: string;
+    linkAnnual: string;
+    linkMonthly: string;
+  };
+  onClose: () => void;
+  onConfirm: () => void;
+  onSwitchToMonthly: () => void;
+}) => {
+  const [agreed, setAgreed] = useState(false);
+
+  // Cálculo: total anual se ela escolhesse o mensal — pra mostrar que sai mais caro
+  const monthlyAsAnnual = (parseFloat(plan.priceMonthly.replace(',', '.')) * 12)
+    .toFixed(2).replace('.', ',');
+
+  return (
+    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4 py-8 bg-black/80 backdrop-blur-sm overflow-y-auto">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="relative max-w-md w-full glass-dark border border-gold/30 rounded-[2rem] p-8 my-auto"
+      >
+        <button
+          onClick={onClose}
+          aria-label="Fechar"
+          className="absolute top-5 right-5 w-9 h-9 grid place-items-center rounded-full hover:bg-white/5 text-ice/60 hover:text-ice transition"
+        >
+          ✕
+        </button>
+
+        <p className="text-gold uppercase tracking-[0.3em] text-[10px] mb-3">
+          ✦ Plano anual — {plan.name}
+        </p>
+        <h3 className="font-serif text-2xl text-ice mb-2 leading-tight">
+          Confirme sua escolha.
+        </h3>
+        <p className="text-ice/60 text-sm mb-6 leading-relaxed">
+          Você está contratando o plano <strong className="text-ice">anual</strong>.
+          Confira os detalhes antes de seguir.
+        </p>
+
+        {/* Comparativo: anual vs mensal — sutil, deixa a matemática falar */}
+        <div className="space-y-2 mb-5">
+          {/* Anual — escolha atual, em destaque */}
+          <div className="p-4 rounded-xl bg-gold/[0.07] border border-gold/35 relative">
+            <div className="absolute top-3 right-3 text-[9px] font-bold uppercase tracking-widest text-gold">
+              Sua escolha
+            </div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-3 h-3 rounded-full bg-gold shadow-[0_0_8px_rgba(197,160,89,0.7)]" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Anual</span>
+            </div>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="font-serif text-2xl text-ice">R$ {plan.billedAnnually}</span>
+              <span className="text-ice/50 text-xs">cobrados uma vez por ano</span>
+            </div>
+            <p className="text-[11px] text-ice/55 mt-1">
+              (equivale a R$ {plan.priceAnnual}/mês)
+            </p>
+          </div>
+
+          {/* Mensal — referência, em cinza */}
+          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/8">
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-3 h-3 rounded-full border border-white/30" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-ice/55">Também disponível: mensal</span>
+            </div>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="font-serif text-lg text-ice/70">R$ {plan.priceMonthly}/mês</span>
+              <span className="text-ice/40 text-xs">(R$ {monthlyAsAnnual} no ano)</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Copy de reforço da economia */}
+        <div className="mb-6 p-3 rounded-xl bg-gold/[0.05] border border-gold/15">
+          <p className="text-[12px] text-ice/80 leading-relaxed">
+            <Sparkles className="w-3.5 h-3.5 text-gold inline mb-0.5 mr-1" />
+            Pagando à vista no plano anual, você economiza{" "}
+            <strong className="text-gold">R$ {plan.savings}</strong> —{" "}
+            quase 2 meses de SoulMap de graça.
+          </p>
+        </div>
+
+        {/* Garantias */}
+        <div className="space-y-2 mb-5 text-xs text-ice/55">
+          <p className="flex items-start gap-2">
+            <ShieldCheck className="w-3.5 h-3.5 mt-0.5 text-gold/70 shrink-0" />
+            <span>7 dias de garantia. Reembolso integral sem perguntas.</span>
+          </p>
+          <p className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 text-gold/70 shrink-0" />
+            <span>Cancele a qualquer momento pela área de membros.</span>
+          </p>
+        </div>
+
+        {/* Checkbox obrigatório */}
+        <label className="flex items-start gap-3 mb-5 cursor-pointer group">
+          <input
+            type="checkbox"
+            checked={agreed}
+            onChange={(e) => setAgreed(e.target.checked)}
+            className="mt-1 w-4 h-4 accent-gold cursor-pointer shrink-0"
+          />
+          <span className="text-sm text-ice/80 leading-relaxed group-hover:text-ice transition">
+            Entendi que será cobrado <strong className="text-ice">R$ {plan.billedAnnually}</strong>{" "}
+            <strong className="text-ice">à vista</strong> e quero seguir no plano anual.
+          </span>
+        </label>
+
+        {/* Ações */}
+        <div className="flex flex-col gap-2.5">
+          <button
+            onClick={onConfirm}
+            disabled={!agreed}
+            className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all flex items-center justify-center gap-2 ${
+              agreed
+                ? "bg-gold text-obsidian hover:bg-gold-light glow-button cursor-pointer"
+                : "bg-white/5 text-ice/30 cursor-not-allowed"
+            }`}
+          >
+            Confirmar e ir para pagamento
+            <ChevronRight className="w-4 h-4" />
+          </button>
+          <button
+            onClick={onSwitchToMonthly}
+            className="w-full py-3 rounded-full text-ice/65 hover:text-gold text-xs uppercase tracking-[0.2em] font-semibold transition border border-white/10 hover:border-gold/40 hover:bg-white/[0.03]"
+          >
+            Prefiro o plano mensal
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+interface Plan {
+  name: string;
+  desc: string;
+  priceMonthly: string;
+  priceAnnual: string;
+  billedAnnually: string;
+  savings: string;
+  target: string;
+  features: string[];
+  highlight: string;
+  recommended: boolean;
+  linkMonthly: string;
+  linkAnnual: string;
+}
+
 const SectionPricing = () => {
   const [isAnnual, setIsAnnual] = useState(true);
+  const [confirmModal, setConfirmModal] = useState<Plan | null>(null);
 
-  const plans = [
+  const plans: Plan[] = [
     {
       name: "O Despertar",
       desc: "O início da sua clareza.",
       priceMonthly: "39,90",
       priceAnnual: "27,90",
       billedAnnually: "334,80",
+      savings: "144,00",
       target: "Pra quem precisa entender a si mesma antes de tentar entender o mundo.",
       features: [
         "Sua Carta de Nascimento + Desenho Humano completos",
@@ -1757,6 +1923,7 @@ const SectionPricing = () => {
       priceMonthly: "79,90",
       priceAnnual: "67,90",
       billedAnnually: "814,80",
+      savings: "144,00",
       target: "Pra quem já se entendeu e precisa navegar o outro.",
       features: [
         "Tudo do Despertar",
@@ -1774,6 +1941,7 @@ const SectionPricing = () => {
       priceMonthly: "89,90",
       priceAnnual: "77,90",
       billedAnnually: "934,80",
+      savings: "144,00",
       target: "Pra quem quer fluidez, velocidade e profundidade no dia a dia.",
       features: [
         "Tudo da Sacerdotisa",
@@ -1797,19 +1965,148 @@ const SectionPricing = () => {
           <span className="text-gold uppercase tracking-[0.4em] text-[10px] mb-4 inline-block">O Investimento</span>
           <h2 className="font-serif text-4xl md:text-6xl text-ice font-semibold leading-tight mb-6">Escolha o seu nível de acesso.</h2>
 
-          <div className="flex items-center justify-center gap-4 mt-10">
-            <span className={`text-sm font-medium transition-colors ${!isAnnual ? 'text-ice' : 'text-ice/40'}`}>MENSAL</span>
-            <button
-              onClick={() => setIsAnnual(!isAnnual)}
-              aria-label="Alternar mensal/anual"
-              className="relative w-16 h-8 rounded-full bg-white/10 border border-white/20 transition-colors hover:border-gold/50"
-            >
-              <div className={`absolute top-1 left-1 w-6 h-6 rounded-full bg-gold transition-transform duration-300 ${isAnnual ? 'translate-x-8' : 'translate-x-0'}`} />
-            </button>
-            <div className="flex flex-col items-start gap-1">
-              <span className={`text-sm font-medium transition-colors ${isAnnual ? 'text-ice' : 'text-ice/40'}`}>ANUAL</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-gold bg-gold/10 px-2 py-0.5 rounded-full border border-gold/20">2 meses grátis</span>
+          {/* Toggle Mensal/Anual — segmented control premium */}
+          <div className="flex flex-col items-center gap-3 mt-10 relative">
+            {/* Microtexto guia */}
+            <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-gold/70">
+              ✦ Escolha sua frequência
+            </span>
+
+            {/* Container do toggle com glow externo + breathe */}
+            <div className="relative">
+              {/* Aura/glow externo pulsando ao redor do toggle todo */}
+              <div
+                className="absolute -inset-3 rounded-full pointer-events-none"
+                style={{
+                  background: 'radial-gradient(ellipse at center, rgba(197,160,89,0.22) 0%, transparent 70%)',
+                  animation: 'pricing-toggle-glow 4s ease-in-out infinite',
+                  filter: 'blur(12px)',
+                }}
+                aria-hidden="true"
+              />
+
+              {/* Segmented control */}
+              <div
+                role="tablist"
+                aria-label="Frequência de cobrança"
+                className="relative inline-flex items-center p-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border-2 border-gold/40"
+                style={{
+                  boxShadow: '0 0 25px rgba(197,160,89,0.2), inset 0 0 15px rgba(197,160,89,0.05)',
+                }}
+              >
+                {/* Indicador deslizante dourado (preenche o segmento ativo) */}
+                <div
+                  className="absolute top-1.5 bottom-1.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold transition-all duration-500 ease-out"
+                  style={{
+                    left: isAnnual ? '50%' : '0.375rem',
+                    right: isAnnual ? '0.375rem' : '50%',
+                    boxShadow: '0 0 18px rgba(197,160,89,0.6), 0 2px 6px rgba(0,0,0,0.3)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Segmento MENSAL */}
+                <button
+                  role="tab"
+                  aria-selected={!isAnnual}
+                  onClick={() => setIsAnnual(false)}
+                  className={`relative z-10 px-7 sm:px-9 py-3 rounded-full text-xs font-bold uppercase tracking-[0.25em] transition-colors duration-300 ${
+                    !isAnnual ? 'text-obsidian' : 'text-ice/55 hover:text-ice/80'
+                  }`}
+                >
+                  Mensal
+                </button>
+
+                {/* Segmento ANUAL */}
+                <button
+                  role="tab"
+                  aria-selected={isAnnual}
+                  onClick={() => setIsAnnual(true)}
+                  className={`relative z-10 px-7 sm:px-9 py-3 rounded-full text-xs font-bold uppercase tracking-[0.25em] transition-colors duration-300 flex items-center gap-2 ${
+                    isAnnual ? 'text-obsidian' : 'text-ice/55 hover:text-ice/80'
+                  }`}
+                >
+                  Anual
+                  {/* Mini-tag de economia inline, dentro do segmento ativo */}
+                  <span
+                    className={`text-[9px] font-bold uppercase tracking-wider transition-opacity duration-300 ${
+                      isAnnual ? 'opacity-100 text-obsidian/80' : 'opacity-0'
+                    }`}
+                  >
+                    • -R$144
+                  </span>
+                </button>
+              </div>
+
+              {/* Sparkles micro-orbitando o toggle quando anual está ativo */}
+              {isAnnual && (
+                <>
+                  <span
+                    className="absolute -top-2 right-4 w-1.5 h-1.5 rounded-full bg-gold pointer-events-none"
+                    style={{ animation: 'pricing-sparkle-1 3.2s ease-in-out infinite', boxShadow: '0 0 8px rgba(197,160,89,1)' }}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="absolute -bottom-2 right-10 w-1 h-1 rounded-full bg-gold-light pointer-events-none"
+                    style={{ animation: 'pricing-sparkle-2 4.4s ease-in-out infinite', boxShadow: '0 0 6px rgba(212,180,117,1)' }}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="absolute top-1/2 -right-3 w-1 h-1 rounded-full bg-gold pointer-events-none"
+                    style={{ animation: 'pricing-sparkle-3 5.2s ease-in-out infinite', boxShadow: '0 0 5px rgba(197,160,89,0.9)' }}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="absolute -top-1 left-6 w-[3px] h-[3px] rounded-full bg-gold-light pointer-events-none"
+                    style={{ animation: 'pricing-sparkle-2 4s ease-in-out infinite reverse', boxShadow: '0 0 5px rgba(212,180,117,0.9)' }}
+                    aria-hidden="true"
+                  />
+                </>
+              )}
             </div>
+
+            {/* Badge externo "Economize R$ 144" — destaque adicional logo abaixo */}
+            <div className="relative h-7 mt-1">
+              <div
+                className={`absolute left-1/2 -translate-x-1/2 transition-all duration-500 ease-out ${
+                  isAnnual ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+                }`}
+              >
+                <span
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-gold bg-gold/12 px-4 py-1.5 rounded-full border border-gold/40 whitespace-nowrap"
+                  style={{ boxShadow: '0 0 20px rgba(197,160,89,0.25)' }}
+                >
+                  <Sparkles className="w-3 h-3" />
+                  Economize R$ 144 no ano
+                </span>
+              </div>
+            </div>
+
+            {/* Keyframes inline das animações deste toggle */}
+            <style>{`
+              @keyframes pricing-toggle-glow {
+                0%, 100% { opacity: 0.7; transform: scale(1); }
+                50%      { opacity: 1;   transform: scale(1.08); }
+              }
+              @keyframes pricing-breathe {
+                0%, 100% { transform: scale(1); opacity: 0.9; }
+                50%      { transform: scale(1.15); opacity: 1; }
+              }
+              @keyframes pricing-sparkle-1 {
+                0%, 100% { transform: translate(0, 0) scale(0.6); opacity: 0.4; }
+                30%      { transform: translate(4px, -3px) scale(1); opacity: 1; }
+                60%      { transform: translate(-2px, -5px) scale(0.8); opacity: 0.7; }
+              }
+              @keyframes pricing-sparkle-2 {
+                0%, 100% { transform: translate(0, 0) scale(0.5); opacity: 0.3; }
+                40%      { transform: translate(-4px, 3px) scale(1); opacity: 1; }
+                70%      { transform: translate(3px, 4px) scale(0.7); opacity: 0.6; }
+              }
+              @keyframes pricing-sparkle-3 {
+                0%, 100% { transform: translate(0, 0) scale(0.4); opacity: 0.2; }
+                50%      { transform: translate(3px, -2px) scale(1); opacity: 0.9; }
+              }
+            `}</style>
           </div>
         </div>
 
@@ -1839,6 +2136,14 @@ const SectionPricing = () => {
               </div>
 
               <div className="mb-8 pb-8 border-b border-white/10">
+                {/* Badge "cobrança única" — só aparece no anual, sutilmente no topo */}
+                <div className={`mb-2 transition-all duration-300 ${isAnnual ? 'opacity-100 h-5' : 'opacity-0 h-0 overflow-hidden'}`}>
+                  <span className="inline-block text-[9px] font-bold uppercase tracking-[0.25em] text-gold bg-gold/10 px-2.5 py-0.5 rounded-full border border-gold/25">
+                    ✦ Cobrança única anual
+                  </span>
+                </div>
+
+                {/* Preço grande (mensal equivalente quando anual, mensal puro quando mensal) */}
                 <div className="flex items-baseline gap-1">
                   <span className="text-ice/50 text-xl font-medium">R$</span>
                   <span className="text-5xl font-serif text-ice">
@@ -1846,9 +2151,25 @@ const SectionPricing = () => {
                   </span>
                   <span className="text-ice/50 text-sm">/mês</span>
                 </div>
-                <div className={`h-4 mt-2 transition-opacity duration-300 ${isAnnual ? 'opacity-100' : 'opacity-0'}`}>
-                  <p className="text-xs text-ice/40 italic">cobrado anualmente R$ {plan.billedAnnually}</p>
+
+                {/* Detalhe sob o preço */}
+                <div className={`mt-2 transition-opacity duration-300 ${isAnnual ? 'opacity-100' : 'opacity-100'}`}>
+                  {isAnnual ? (
+                    <div className="space-y-0.5">
+                      <p className="text-xs text-ice/60 italic">
+                        R$ {plan.billedAnnually} cobrados de uma vez por ano
+                      </p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-gold/80">
+                        ✦ Economize R$ {plan.savings} vs. mensal
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-ice/40 italic">
+                      cobrança recorrente mensal
+                    </p>
+                  )}
                 </div>
+
                 <p className="text-sm text-ice/60 mt-4 min-h-[44px] leading-relaxed">{plan.target}</p>
               </div>
 
@@ -1868,18 +2189,33 @@ const SectionPricing = () => {
                   <span>{plan.highlight}</span>
                 </div>
 
-                <a
-                  href={isAnnual ? plan.linkAnnual : plan.linkMonthly}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${plan.recommended
-                      ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
-                      : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
-                    }`}
-                >
-                  Selecionar plano
-                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                {isAnnual ? (
+                  /* Anual: passa por modal de confirmação obrigatório */
+                  <button
+                    onClick={() => setConfirmModal(plan)}
+                    className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${plan.recommended
+                        ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
+                        : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
+                      }`}
+                  >
+                    Selecionar plano
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                ) : (
+                  /* Mensal: vai direto pro Stripe — sem confirmação extra */
+                  <a
+                    href={plan.linkMonthly}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer ${plan.recommended
+                        ? 'bg-gold text-obsidian hover:bg-gold-light glow-button'
+                        : 'bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40'
+                      }`}
+                  >
+                    Selecionar plano
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+                )}
 
                 <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-ice/40 uppercase tracking-[0.2em]">
                   <ShieldCheck className="w-3 h-3 text-gold/60" />
@@ -1916,6 +2252,22 @@ const SectionPricing = () => {
           </p>
         </motion.div>
       </div>
+
+      {/* Modal de confirmação para planos anuais */}
+      {confirmModal && (
+        <AnnualConfirmModal
+          plan={confirmModal}
+          onClose={() => setConfirmModal(null)}
+          onConfirm={() => {
+            window.open(confirmModal.linkAnnual, '_blank', 'noopener,noreferrer');
+            setConfirmModal(null);
+          }}
+          onSwitchToMonthly={() => {
+            window.open(confirmModal.linkMonthly, '_blank', 'noopener,noreferrer');
+            setConfirmModal(null);
+          }}
+        />
+      )}
     </section>
   );
 };
