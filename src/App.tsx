@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BodygraphAnimation } from './BodygraphAnimation';
 import { motion, useScroll, useInView, AnimatePresence } from 'motion/react';
 import {
@@ -1757,14 +1758,24 @@ const AnnualConfirmModal = ({
   const monthlyAsAnnual = (parseFloat(plan.priceMonthly.replace(',', '.')) * 12)
     .toFixed(2).replace('.', ',');
 
-  return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4 py-8 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="relative max-w-md w-full glass-dark border border-gold/30 rounded-[2rem] p-8 my-auto"
-      >
+  // Trava o scroll do fundo enquanto o modal está aberto (mobile principalmente)
+  useEffect(() => {
+    const original = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = original;
+    };
+  }, []);
+
+  return createPortal(
+    <div className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm">
+      <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="relative max-w-md w-full glass-dark border border-gold/30 rounded-[2rem] p-6 sm:p-8"
+        >
         <button
           onClick={onClose}
           aria-label="Fechar"
@@ -1874,8 +1885,10 @@ const AnnualConfirmModal = ({
             Prefiro o plano mensal
           </button>
         </div>
-      </motion.div>
-    </div>
+        </motion.div>
+      </div>
+    </div>,
+    document.body
   );
 };
 
