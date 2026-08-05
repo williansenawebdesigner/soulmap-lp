@@ -2240,17 +2240,69 @@ const SectionPricing = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          transition={{ duration: 0.6 }}
+          className="max-w-5xl mx-auto mb-12 relative"
         >
-          <p className="text-ice/55 text-sm">
-            É terapeuta, psicanalista ou guia?{' '}
-            <a href="#contato" className="text-gold hover:text-gold-light underline-offset-4 hover:underline transition-colors font-medium">
-              Fale com o nosso suporte sobre o plano profissional →
-            </a>
-          </p>
+          <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-gradient-to-br from-[#141428] to-obsidian p-8 md:p-10">
+            <div className="absolute top-0 right-0 p-8 opacity-[0.06] pointer-events-none">
+              <Briefcase className="w-32 h-32 text-gold" />
+            </div>
+
+            <div className="relative grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-8 items-center">
+              <div>
+                <span className="text-gold uppercase tracking-[0.35em] text-[10px] mb-3 inline-flex items-center gap-2">
+                  <Briefcase className="w-3.5 h-3.5" /> Para profissionais
+                </span>
+                <h3 className="font-serif text-2xl md:text-3xl text-ice mb-3 leading-tight">
+                  É terapeuta, psicanalista, astróloga ou guia?
+                </h3>
+                <p className="text-ice/65 text-sm leading-relaxed mb-5">
+                  Atenda seus próprios clientes com Mapa, Cartas, Oráculo e Sinastria — tudo isolado por cliente, sem misturar com a sua conta pessoal.
+                </p>
+                <ul className="space-y-2.5">
+                  {[
+                    "Clientes ilimitados",
+                    "Mapa, Cartas e Oráculo dedicados a cada cliente",
+                    "Até 10 vínculos e 20 perguntas/dia por cliente",
+                  ].map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-ice/80 text-sm">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-gold" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8 space-y-4">
+                <a
+                  href="https://buy.stripe.com/8x2bJ3dsJ0K74K552M5sA08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs bg-gold text-obsidian hover:bg-gold-light glow-button transition-all duration-300"
+                >
+                  Assinar mensal — R$ 99,90/mês
+                </a>
+                <a
+                  href="https://buy.stripe.com/aFafZj0FXakH4K57aU5sA09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs bg-white/5 text-ice hover:bg-white/10 border border-white/10 hover:border-gold/40 transition-all duration-300"
+                >
+                  Assinar anual — R$ 1.018,90/ano
+                </a>
+                <p className="text-center text-[11px] text-ice/40">
+                  No anual, equivale a R$ 84,91/mês — cobrança única.
+                </p>
+                <div className="flex items-center justify-center gap-2 text-[10px] text-ice/40 uppercase tracking-[0.2em] pt-1">
+                  <ShieldCheck className="w-3 h-3 text-gold/60" />
+                  7 dias de garantia · risco zero
+                </div>
+              </div>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
